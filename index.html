@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Management System</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f1e7;
+            color: #20312b;
+        }
+
+        header {
+            background: #174b3a;
+            color: white;
+            padding: 25px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 7px;
+            color: #d5e5dc;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000010;
+            border: 1px solid #e4e9e4;
+        }
+
+        .card h3 {
+            color: #718078;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            color: #174b3a;
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000010;
+            border: 1px solid #e4e9e4;
+        }
+
+        .panel h2 {
+            color: #174b3a;
+            margin-bottom: 18px;
+            font-size: 19px;
+        }
+
+        label {
+            display: block;
+            margin: 13px 0 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #dce4de;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #22664e;
+        }
+
+        button {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #174b3a;
+            color: white;
+        }
+
+        .secondary {
+            background: #eaf2ec;
+            color: #174b3a;
+        }
+
+        .danger {
+            background: #fff0ef;
+            color: #b83b3b;
+        }
+
+        .full {
+            width: 100%;
+            margin-top: 17px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search input {
+            flex: 1;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        th {
+            background: #f7f9f7;
+            color: #718078;
+        }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #e7f5eb;
+            color: #277143;
+        }
+
+        .issued {
+            background: #fff1df;
+            color: #9b6418;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .actions button {
+            padding: 7px 9px;
+            font-size: 11px;
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 22px;
+        }
+
+        .message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .success {
+            display: block;
+            background: #e7f5eb;
+            color: #277143;
+        }
+
+        .error {
+            display: block;
+            background: #fff0ef;
+            color: #b83b3b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #718078;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718078;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #174b3a;
+        }
+
+        @media(max-width: 850px) {
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .tools {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>📚 Library Management System</h1>
+        <p>Manage your library easily and efficiently</p>
+    </div>
+
+    <div>
+        B.Tech Final Year Project
+    </div>
+
+</header>
+
+<main>
+
+    <div id="message" class="message"></div>
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Total Books</h3>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Available Books</h3>
+            <h2 id="availableCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Issued Books</h3>
+            <h2 id="issuedCount">0</h2>
+        </div>
+
+    </section>
+
+    <div class="layout">
+
+        <!-- Add Book Form -->
+
+        <section class="panel">
+
+            <h2 id="formHeading">Add New Book</h2>
+
+            <form id="bookForm">
+
+                <label>Book ID</label>
+                <input type="text" id="bookId"
+                       placeholder="Enter Book ID" required>
+
+                <label>Book Title</label>
+                <input type="text" id="title"
+                       placeholder="Enter Book Title" required>
+
+                <label>Author</label>
+                <input type="text" id="author"
+                       placeholder="Enter Author Name" required>
+
+                <label>Category</label>
+                <input type="text" id="category"
+                       placeholder="Enter Category" required>
+
+                <button type="submit" class="primary full"
+                        id="saveButton">
+                    Add Book
+                </button>
+
+                <button type="button" class="secondary full"
+                        id="cancelEdit" style="display:none">
+                    Cancel Edit
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Book List -->
+
+        <section class="panel">
+
+            <h2>All Books</h2>
+
+            <div class="search">
+
+                <input type="text" id="searchInput"
+                       placeholder="Search by ID, title or author">
+
+                <button class="secondary" id="clearSearch">
+                    Clear
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Book Details</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="bookRows"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="emptyState" class="empty">
+                No books available. Add your first book.
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Issue and Return -->
+
+    <div class="tools">
+
+        <section class="panel">
+
+            <h2>Issue Book</h2>
+
+            <form id="issueForm">
+
+                <label>Book ID</label>
+                <input type="text" id="issueBookId"
+                       placeholder="Enter Book ID" required>
+
+                <label>Student Name</label>
+                <input type="text" id="studentName"
+                       placeholder="Enter Student Name" required>
+
+                <label>Student ID</label>
+                <input type="text" id="studentId"
+                       placeholder="Enter Student ID" required>
+
+                <button class="primary full" type="submit">
+                    Issue Book
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Return Book</h2>
+
+            <form id="returnForm">
+
+                <label>Book ID</label>
+                <input type="text" id="returnBookId"
+                       placeholder="Enter Book ID" required>
+
+                <button class="secondary full" type="submit">
+                    Return Book
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    Records are temporarily stored in memory.
+    <br><br>
+    <strong>Developed by Riya</strong>
+
+</footer>
+
+<script>
+
+    let books = [];
+    let editingId = null;
+
+    const rows = document.getElementById("bookRows");
+    const messageBox = document.getElementById("message");
+
+    // Display success and error messages
+
+    function showMessage(message, isError = false) {
+
+        messageBox.textContent = message;
+
+        messageBox.className =
+            "message " + (isError ? "error" : "success");
+
+        clearTimeout(showMessage.timer);
+
+        showMessage.timer = setTimeout(() => {
+            messageBox.className = "message";
+        }, 4000);
+    }
+
+    // Connect frontend with Java backend
+
+    async function api(url, method = "GET", data = null) {
+
+        const options = {
+            method: method,
+            headers: {}
+        };
+
+        if (data) {
+
+            options.headers["Content-Type"] =
+                "application/x-www-form-urlencoded;charset=UTF-8";
+
+            options.body = new URLSearchParams(data).toString();
+        }
+
+        const response = await fetch(url, options);
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Request failed");
+        }
+
+        return result;
+    }
+
+    // Load all books from Java backend
+
+    async function loadBooks() {
+
+        try {
+
+            const result = await api("/api/books");
+
+            books = result.books || [];
+
+            renderBooks();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+        }
+    }
+
+    // Update dashboard and display books
+
+    function renderBooks() {
+
+        const query = document.getElementById(
+            "searchInput").value.trim().toLowerCase();
+
+        const filtered = books.filter(book => {
+
+            return [
+                book.id,
+                book.title,
+                book.author
+            ].some(value => value.toLowerCase().includes(query));
+
+        });
+
+        document.getElementById("totalCount").textContent =
+            books.length;
+
+        document.getElementById("availableCount").textContent =
+            books.filter(book => !book.issued).length;
+
+        document.getElementById("issuedCount").textContent =
+            books.filter(book => book.issued).length;
+
+        rows.innerHTML = "";
+
+        document.getElementById("emptyState").style.display =
+            filtered.length ? "none" : "block";
+
+        if (!filtered.length) {
+
+            document.getElementById("emptyState").textContent =
+                books.length
+                ? "No matching books found."
+                : "No books available. Add your first book.";
+
+        }
+
+        filtered.forEach(book => {
+
+            const tr = document.createElement("tr");
+
+            const details = document.createElement("td");
+
+            const title = document.createElement("strong");
+            title.textContent = book.title;
+
+            const id = document.createElement("div");
+            id.textContent = "ID: " + book.id;
+
+            details.append(title, id);
+
+            const author = document.createElement("td");
+            author.textContent = book.author;
+
+            const category = document.createElement("td");
+            category.textContent = book.category;
+
+            const status = document.createElement("td");
+
+            const badge = document.createElement("span");
+
+            badge.className = "status " +
+                (book.issued ? "issued" : "available");
+
+            badge.textContent =
+                book.issued ? "Issued" : "Available";
+
+            status.appendChild(badge);
+
+            const actions = document.createElement("td");
+            actions.className = "actions";
+
+            const edit = document.createElement("button");
+
+            edit.className = "secondary";
+            edit.textContent = "Edit";
+            edit.disabled = book.issued;
+            edit.onclick = () => startEdit(book);
+
+            const del = document.createElement("button");
+
+            del.className = "danger";
+            del.textContent = "Delete";
+            del.disabled = book.issued;
+            del.onclick = () => deleteBook(book.id);
+
+            actions.append(edit, del);
+
+            tr.append(details, author, category, status, actions);
+
+            rows.appendChild(tr);
+
+        });
+    }
+
+    // Start editing a book
+
+    function startEdit(book) {
+
+        editingId = book.id;
+
+        document.getElementById("bookId").value = book.id;
+        document.getElementById("bookId").disabled = true;
+
+        document.getElementById("title").value = book.title;
+        document.getElementById("author").value = book.author;
+        document.getElementById("category").value = book.category;
+
+        document.getElementById("formHeading").textContent =
+            "Update Book";
+
+        document.getElementById("saveButton").textContent =
+            "Save Changes";
+
+        document.getElementById("cancelEdit").style.display =
+            "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Reset the form after editing
+
+    function resetForm() {
+
+        editingId = null;
+
+        document.getElementById("bookForm").reset();
+
+        document.getElementById("bookId").disabled = false;
+
+        document.getElementById("formHeading").textContent =
+            "Add New Book";
+
+        document.getElementById("saveButton").textContent =
+            "Add Book";
+
+        document.getElementById("cancelEdit").style.display =
+            "none";
+    }
+
+    // Add or update book
+
+    document.getElementById("bookForm").addEventListener(
+        "submit", async function(event) {
+
+        event.preventDefault();
+
+        const data = {
+
+            id: document.getElementById("bookId").value,
+            title: document.getElementById("title").value,
+            author: document.getElementById("author").value,
+            category: document.getElementById("category").value
+
+        };
+
+        try {
+
+            if (editingId) {
+
+                await api(
+                    "/api/books/" + encodeURIComponent(editingId),
+                    "PUT",
+                    data
+                );
+
+                showMessage("Book updated successfully.");
+
+            } else {
+
+                await api("/api/books", "POST", data);
+
+                showMessage("Book added successfully.");
+
+            }
+
+            resetForm();
+
+            await loadBooks();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+        }
+
+    });
+
+    document.getElementById("cancelEdit").addEventListener(
+        "click", resetForm);
+
+    // Delete book
+
+    async function deleteBook(id) {
+
+        if (!confirm("Are you sure you want to delete this book?")) {
+            return;
+        }
+
+        try {
+
+            const result = await api(
+                "/api/books/" + encodeURIComponent(id),
+                "DELETE"
+            );
+
+            showMessage(result.message);
+
+            await loadBooks();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+        }
+    }
+
+    // Issue book
+
+    document.getElementById("issueForm").addEventListener(
+        "submit", async function(event) {
+
+        event.preventDefault();
+
+        const data = {
+
+            bookId: document.getElementById("issueBookId").value,
+            studentName: document.getElementById("studentName").value,
+            studentId: document.getElementById("studentId").value
+
+        };
+
+        try {
+
+            const result = await api("/api/issue", "POST", data);
+
+            showMessage(result.message);
+
+            event.target.reset();
+
+            await loadBooks();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+        }
+
+    });
+
+    // Return book
+
+    document.getElementById("returnForm").addEventListener(
+        "submit", async function(event) {
+
+        event.preventDefault();
+
+        try {
+
+            const result = await api(
+                "/api/return",
+                "POST",
+                {
+                    bookId: document.getElementById("returnBookId").value
+                }
+            );
+
+            showMessage(result.message);
+
+            event.target.reset();
+
+            await loadBooks();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+        }
+
+    });
+
+    // Search books
+
+    document.getElementById("searchInput").addEventListener(
+        "input", renderBooks);
+
+    document.getElementById("clearSearch").addEventListener(
+        "click", function() {
+
+        document.getElementById("searchInput").value = "";
+
+        renderBooks();
+    });
+
+    // Load books when page opens
+
+    loadBooks();
+
+</script>
+
+</body>
+</html>
